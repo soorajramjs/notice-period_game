@@ -1,80 +1,126 @@
-# Notice Period
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+    <img src="docs/assets/banner-light.svg" alt="Notice Period: a motion-comic arcade game in 5 Issues and 17 levels" width="100%">
+  </picture>
+</p>
 
-You quit with no offer in hand. Land a new job while the company dumps work on you, blames you for everything and steals your credit.
-A motion-comic arcade game in 5 Issues and 17 levels (~30 min). Two ways to play:
-- **Story Mode:** the full comic. Progress saves on the device after every page, choice and level, so you can stop and resume any time (Continue shows where you'll land).
-- **Free Play:** skip the story and play any of the 18 games (17 story levels + a Stress Buster bonus) on Easy, Medium or Hard. Best stars are saved per game and difficulty.
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-ffd23f?style=flat-square" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/Next.js-16-141414?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/status-v0.1-e63946?style=flat-square" alt="Status: v0.1">
+  <img src="https://img.shields.io/badge/API%20keys-none-3d7be0?style=flat-square" alt="API keys: none">
+</p>
 
-**Status:** v0.1 playable end to end. The art is placeholder SVG characters; the story, all 15 games, branches and endings work.
+<p align="center">
+  <b>You quit with no offer in hand. Now land a new job before your notice runs out.</b><br>
+  Meanwhile the company dumps work on you, blames you for everything and steals your credit.
+</p>
 
-## Run it
-```
+<p align="center">
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#what-you-get">What you get</a> ·
+  <a href="#run-your-own">Run your own</a> ·
+  <a href="docs/setup.md">Setup guide</a>
+</p>
+
+<br>
+
+## What is this
+
+A motion-comic arcade game. It reads like a comic book: covers, panels that appear one tap at a time, speech balloons and sound effects.
+
+Every few pages, the comic turns into a mini game.
+
+There are 5 Issues and 17 levels, about 30 minutes end to end. Two ways to play:
+
+- **Story Mode:** the full comic, with choices, branches and endings.
+- **Free Play:** skip the story and play any of the 18 games on Easy, Medium or Hard.
+
+## Why open source
+
+No AI and no API keys. Every line, panel and game is hand-made, so there's nothing secret to hold back.
+
+The whole story lives in one plain file, [`docs/COMIC_SCRIPT.md`](docs/COMIC_SCRIPT.md). Change a line there and the game changes.
+
+Fork it, rewrite the script for your own office, and swap in your own art.
+
+## Caveats
+
+- **The art is placeholder.** The characters are simple SVG figures for now. Hand-drawn art is the next step.
+- **It's v0.1.** Playable end to end: the story, all 17 levels, the branches and the endings work.
+- **Balance is tuned by bots, not people yet.** The bot lab and the story simulator set the difficulty. Real players will move it.
+- **No sound yet.** Sound effects are planned, not built.
+- **Saves stay on one device.** Progress lives in the browser, so it doesn't follow you to another phone or computer.
+
+## How it works
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/how-it-works-dark.svg">
+    <img src="docs/assets/how-it-works-light.svg" alt="Story Mode runs through 5 Issues to the endings, Free Play opens all 18 games, and both save on the device" width="100%">
+  </picture>
+</p>
+
+Three meters run through the story:
+
+| Meter | What it does |
+|---|---|
+| **Job Hunt** | Fills as you win hunt levels. Under 50 after Issue #4 means a Second Chance interview |
+| **Blame** | Fills as you lose company levels. At 100 you're Terminated During Notice |
+| **Sanity** | Low Sanity makes the next game harder |
+
+A loss replays only that Issue, not the whole game.
+
+## What you get
+
+| | |
+|---|---|
+| **A comic you tap through** | Captions, balloons, thought bubbles, sound effects, choice panels and villain cards |
+| **17 story levels** | Darts, pong, a maze, a stealth sneak, a runner, salary poker, inbox invaders, a 2D fight and a three-phase final boss |
+| **A bonus game** | Stress Buster: smash the office, in Free Play only |
+| **Branches and endings** | Second Chance, three ways out and three ways to lose |
+| **Story saves** | After every page, choice and level. Continue shows where you'll land |
+| **Free Play stars** | Best stars saved per game and difficulty |
+| **Phone or computer** | Touch controls on a phone, mouse and keys on a computer |
+| **A bot lab** | Bots play every mini game faster than real time and report the star spread |
+| **Zero setup** | No API keys, no AI, nothing to configure |
+
+## Run your own
+
+```bash
 npm install
 npm run dev
 ```
-Open http://localhost:3000. No API keys, no AI, nothing to configure.
 
-**Dev shortcut:** `/?level=7` opens Level 7's intro; `/?level=7&autoplay=1` starts it straight away.
+Open http://localhost:3000.
 
-**Phone or computer:** the setup screen asks (pre-selected by touch detection). Phone = touch controls, no zoom or pull-to-refresh.
-Computer = mouse plus keys: arrows (maze, stealth, crossing, pong, invaders, boss dodge), SPACE (alt-tab, jump, pour),
-← → (résumé stack), 1–5 (poker cards).
+The [setup guide](docs/setup.md) covers controls, the dev shortcut, the bot lab, the story simulator and deploying to Vercel.
 
-## Testing and balance
-- **Game bot lab** (dev only): open `/botlab` while `npm run dev` runs. Bots with human-like reaction and accuracy play every
-  mini game headlessly, faster than real time, and report the star spread. Options: `?runs=24&levels=3,9`. Bots: `games/botlab.ts`.
-- **Story simulator:** `node scripts/simulate.mjs` plays 20,000 runs of the meters, choices, branches and endings.
+## Files that matter
 
-## How it works
-- **The story lives in one file:** `docs/COMIC_SCRIPT.md`. Before `dev` and `build`, `scripts/parse-script.mjs` turns it into
-  `content/comic.json`. To change a line, a panel or a level result, edit the script, not the JSON.
-- **The comic reader** (`components/Comic.tsx`) shows panels one tap at a time: captions, balloons, thought bubbles, sound effects,
-  choice panels and villain cards. `components/Figures.tsx` draws the characters (placeholder art).
-- **The flow** (`components/Game.tsx`): covers → pages → level intro → mini game → result panel → meters.
-  Branches: low Job Hunt after Level 12 → *Second Chance* (a hard Level 9 replay); Blame 100 → *Terminated*;
-  losing the final boss → *Offer Revoked*. A loss replays only that Issue. Progress saves on the device.
-- **The rules** (`lib/rules.ts`): starting meters, the offer threshold, ending conditions. Tune balance there.
-- **The mini games** (`games/*.ts`): one Phaser scene each, sharing helpers in `games/kit.ts`. Each reports 0–3 stars.
-
-Level ids are stable; the number players see comes from the story order in the script.
-
-| Level id | Game | File |
-|---|---|---|
-| 1 The Draft | Rage-to-Polite | `games/rage.ts` |
-| 2 The Quick Call | Darts | `games/darts.ts` |
-| 3 The Portal | HR Portal Maze | `games/maze.ts` |
-| 4 Calendar Carnage | Slice the Invites | `games/slice.ts` |
-| 5 Apply-o-Matic | CV Slingshot | `games/slingshot.ts` |
-| 6 Blame Pong | Pong | `games/pong.ts` |
-| 7 Boss Is Coming | Alt-Tab Reflex | `games/alttab.ts` |
-| 8 The Great Sneak | Office Stealth | `games/stealth.ts` |
-| 9 Tell Me About Yourself | Résumé Stack | `games/stack.ts` |
-| 10 The Chase | Office Runner | `games/runner.ts` |
-| 11 The Brain Dump | Pour the KT | `games/pour.ts` |
-| 12 The Number | Salary Poker | `games/poker.ts` |
-| 13 No-Dues Crossing | Laptop Run | `games/crossing.ts` |
-| 14 Reply-All Storm | Inbox Invaders | `games/invaders.ts` |
-| 15 The Relieving Letter | Boss Fight | `games/boss.ts` |
-| 16 The Bin *(first level)* | Paper Toss | `games/toss.ts` |
-| 17 One Last Quick Call *(before the final boss)* | Office Brawl, 2D fight | `games/fight.ts` |
-| 18 Stress Buster *(Free Play bonus)* | Smash the office | `games/smash.ts` |
-
-## Stack
-- Next.js (App Router, TypeScript) · [Phaser 4](https://phaser.io) (MIT) for the mini games ·
-  [Astryx](https://github.com/meta/astryx) (Meta) for buttons, inputs and meters · Bangers + Comic Neue fonts (Google Fonts, OFL)
-- Hosted on Vercel: import the repo, no environment variables needed.
-
-## Folder map
-| Path | What it is |
+| File | What it holds |
 |---|---|
-| `docs/GAME_DESIGN.md` | Story, cast, levels, endings, art direction |
-| `docs/COMIC_SCRIPT.md` | The panel-by-panel script for all 5 Issues (the source of truth) |
-| `content/comic.json` | Generated from the script; don't edit by hand |
+| [`docs/COMIC_SCRIPT.md`](docs/COMIC_SCRIPT.md) | The panel-by-panel script for all 5 Issues. The file you edit |
+| [`docs/GAME_DESIGN.md`](docs/GAME_DESIGN.md) | Story, cast, levels, endings, art direction |
+| [`lib/rules.ts`](lib/rules.ts) | Starting meters, the offer threshold, ending conditions. Tune balance here |
+| `games/` | One Phaser scene per mini game, plus the bots in `botlab.ts` |
 | `components/` | Game flow, comic reader, character art |
-| `games/` | The 15 Phaser mini games |
-| `lib/` | Types and rules |
-| `data/` | Build-only notes (git-ignored) |
+| `content/comic.json` | Generated from the script. Don't edit by hand |
 
-## Next
-- Replace the placeholder SVG characters with hand-drawn art (the art list is at the end of the comic script).
-- Sound effects (CC0 packs), an installable offline app manifest, and balance tuning after real players try it.
+## Built with
+
+| Part | License |
+|---|---|
+| [Next.js](https://nextjs.org) 16 and React 19 | MIT |
+| [Phaser 4](https://phaser.io) for the mini games | MIT |
+| [Astryx](https://github.com/meta/astryx) (Meta) for buttons, inputs and meters, with its neutral theme | MIT |
+| [StyleX](https://github.com/facebook/stylex) (Astryx styling) | MIT |
+| Figtree font, bundled in the Astryx neutral theme | SIL Open Font License 1.1 |
+| Bangers and Comic Neue fonts, via Google Fonts (`next/font`) | SIL Open Font License 1.1 |
+
+All character art and game graphics are drawn in code. No outside image or sound files are bundled.
+
+## License
+
+MIT. Use it, fork it, make your own office comic.

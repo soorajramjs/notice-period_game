@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+<defs>
+<pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.4" fill="#fff6e0" fill-opacity="0.10"/></pattern>
+</defs>
+<rect width="1200" height="320" fill="#2b2d42"/>
+<rect x="48" y="36" width="1120" height="256" fill="#141414"/>
+<rect x="40" y="28" width="1120" height="256" fill="#1e2a4a" stroke="#fff6e0" stroke-width="5"/>
+<rect x="40" y="28" width="1120" height="256" fill="url(#dots)"/>
+<rect x="64" y="50" width="132" height="40" fill="#ffd23f" stroke="#141414" stroke-width="3"/>
+<text x="130" y="78" text-anchor="middle" font-family="Bangers,Impact,'Arial Black',sans-serif" font-size="24" letter-spacing="2" fill="#141414">DAY 1.</text>
+<g transform="rotate(-3 450 150)" font-family="Bangers,Impact,'Arial Black',sans-serif" font-size="96" letter-spacing="4" text-anchor="middle">
+<text x="456" y="181" fill="#e63946">NOTICE PERIOD</text>
+<text x="450" y="175" fill="#ffd23f" stroke="#141414" stroke-width="4" paint-order="stroke" stroke-linejoin="round">NOTICE PERIOD</text>
+</g>
+<text x="450" y="244" text-anchor="middle" font-family="'Comic Neue','Comic Sans MS',sans-serif" font-size="22" font-weight="700" fill="#fff6e0">a motion-comic arcade game · 5 Issues · 17 levels</text>
+<path d="M902 166 L866 210 L936 171 Z" fill="#ffffff" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+<ellipse cx="960" cy="118" rx="130" ry="56" fill="#ffffff" stroke="#141414" stroke-width="3"/>
+<path d="M898 168 L934 170" stroke="#ffffff" stroke-width="5"/>
+<text x="960" y="131" text-anchor="middle" font-family="Bangers,Impact,'Arial Black',sans-serif" font-size="36" letter-spacing="1" fill="#141414">GOT 5 MINS?</text>
+<polygon points="1062,178 1073,200 1097,193 1090,217 1112,228 1090,239 1097,263 1073,256 1062,278 1051,256 1027,263 1034,239 1012,228 1034,217 1027,193 1051,200" fill="#ffd23f" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>
+<text x="1062" y="238" text-anchor="middle" font-family="Bangers,Impact,'Arial Black',sans-serif" font-size="26" fill="#e63946" stroke="#141414" stroke-width="1.5" paint-order="stroke">PING!</text>
+</svg>
