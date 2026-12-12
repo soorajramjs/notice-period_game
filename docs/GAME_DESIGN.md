@@ -18,7 +18,7 @@ Status: **brainstorm and setup only. No code yet.** No AI, no API keys: every li
   Every few pages, the comic **becomes** a mini game.
 
 ### Why it can work
-- **Real pain (RevProject need cards):** *Escape the notice-period trap* (49 posts) and *Quit without bond or notice trap* (33 posts, 100% emotional, trend 2.7x).
+- **Real pain (Reddit posts I clustered):** *Escape the notice-period trap* (49 posts) and *Quit without bond or notice trap* (33 posts, 100% emotional, trend 2.7x).
   Plus blame and PIP fear, calls during weddings, 600 applications for 2 interviews, and relieving letters held back. These are rewritten into story beats, never pasted.
 - **Proven format, empty topic (Product Hunt):** office and startup satire does well (San Fran Sim 300 votes, Fake It Till You Make It 307,
   Cards Against Work 219), but "office satire" returns 0 launches.
