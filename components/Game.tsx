@@ -249,6 +249,7 @@ export default function Game() {
           <div className="title-btns"><Button label="Play the games" variant="secondary" size="lg" onClick={() => setMode('free')} /></div>
         </div>
         <p className="fine">All characters and companies are fictional. Any resemblance to your manager is your manager&apos;s problem.</p>
+        <p className="fine">Made by <a href="https://github.com/soorajramjs" target="_blank" rel="me noopener" style={{ textDecoration: "underline" }}>Sooraj Ram</a> · <a href="https://www.linkedin.com/in/sooraj-ram-4a206a162" target="_blank" rel="me noopener" style={{ textDecoration: "underline" }}>LinkedIn</a> · <a href="https://medium.com/@nytt_liv" target="_blank" rel="me noopener" style={{ textDecoration: "underline" }}>Medium</a></p>
       </main>
     );
   }
